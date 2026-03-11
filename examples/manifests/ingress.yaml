@@ -1,0 +1,21 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: payments-public
+  namespace: payments
+spec:
+  ingressClassName: nginx
+  tls:
+    - hosts:
+        - pay.example.com
+  rules:
+    - host: pay.example.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: payments-api
+                port:
+                  number: 8443

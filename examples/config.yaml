@@ -1,0 +1,18 @@
+defaultZone: cluster
+externalZone: internet
+nodeZone: k8s-nodes
+namespaceZones:
+  ingress-nginx: dmz
+  payments: app-payments
+  shared: shared-services
+manualEgress:
+  - from:
+      namespace: payments
+      workload: payments
+    to:
+      name: corporate-postgres
+      value: 10.20.30.40/32
+      zone: db-zone
+    ports: [5432]
+    protocol: TCP
+    justification: Payments API needs explicit egress to the corporate PostgreSQL endpoint.
